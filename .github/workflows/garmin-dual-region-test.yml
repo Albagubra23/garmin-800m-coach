@@ -1,0 +1,67 @@
+name: Garmin dual-region read-only diagnostic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/garmin-dual-region-test.yml'
+permissions:
+  contents: read
+concurrency:
+  group: garmin-dual-region-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [cn, com]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install known bridge dependency
+        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.17'
+      - name: Read-only login and calendar test
+        env:
+          REGION: ${{ matrix.region }}
+          GARMIN_EMAIL: ${{ matrix.region == 'cn' && secrets.GARMIN_CN_EMAIL || matrix.region == 'com' && secrets.GARMIN_COM_EMAIL || '' }}
+          GARMIN_PASSWORD: ${{ matrix.region == 'cn' && secrets.GARMIN_CN_PASSWORD || matrix.region == 'com' && secrets.GARMIN_COM_PASSWORD || '' }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, logging, sys, contextlib, io
+          from datetime import datetime, timezone, timedelta
+          from garminconnect import Garmin
+          from importlib.metadata import version
+          logging.disable(logging.CRITICAL)
+          region = os.environ['REGION']
+          print('Region:', region, '| Library:', version('garminconnect'))
+          print('Calendar API available:', callable(getattr(Garmin, 'get_scheduled_workouts', None)))
+          if not all(os.environ.get(k) for k in ('GARMIN_EMAIL', 'GARMIN_PASSWORD')):
+              print('BLOCKED: account secrets not configured; no login attempted.')
+              sys.exit(2)
+          def no_mfa(*args, **kwargs):
+              raise RuntimeError('Interactive authentication required')
+          stage = 'login'
+          try:
+              with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                  api = Garmin(email=os.environ['GARMIN_EMAIL'], password=os.environ['GARMIN_PASSWORD'], is_cn=(region == 'cn'), retry_attempts=0, prompt_mfa=no_mfa)
+                  api.login()
+              print('PASS: authenticated')
+              stage = 'calendar'
+              now = datetime.now(timezone(timedelta(hours=8)))
+              with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                  calendar = api.get_scheduled_workouts(now.year, now.month)
+              if not isinstance(calendar, dict) or not isinstance(calendar.get('calendarItems'), list):
+                  print('FAIL: unexpected calendar response schema')
+                  sys.exit(1)
+              print('PASS: authenticated calendar read; no personal records printed.')
+          except Exception as exc:
+              print('FAIL stage:', stage, '| exception class:', type(exc).__name__)
+              status = getattr(getattr(exc, 'response', None), 'status_code', None)
+              if isinstance(status, int):
+                  print('HTTP status:', status)
+              sys.exit(1)
+          PY
