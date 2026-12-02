@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import os, json, base64, hashlib, re
+          import os, json, base64, hashlib, re, time
           from datetime import datetime, timedelta
           from zoneinfo import ZoneInfo
           from urllib.request import Request, urlopen
@@ -207,23 +207,33 @@ jobs:
 
           api = "https://api.github.com/repos/Albagubra23/garmin-800m-coach/contents/data/latest.json"
           def github(method, payload=None):
-              req = Request(api, method=method, data=json.dumps(payload).encode() if payload is not None else None,
+              url = api + ("?ref=main" if method == "GET" else "")
+              req = Request(url, method=method, data=json.dumps(payload).encode() if payload is not None else None,
                   headers={"Authorization":"Bearer " + os.environ["GH_TOKEN"],
                            "Accept":"application/vnd.github+json",
                            "Content-Type":"application/json",
-                           "X-GitHub-Api-Version":"2022-11-28"})
+                           "X-GitHub-Api-Version":"2022-11-28", "Cache-Control":"no-cache"})
               with urlopen(req, timeout=30) as r:
                   return json.loads(r.read())
           try:
               payload = {"message":"Update daily Garmin training summary " + end,
                   "branch":"main",
                   "content":base64.b64encode((json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()).decode()}
-              try:
-                  payload["sha"] = github("GET")["sha"]
-              except HTTPError as exc:
-                  if exc.code != 404:
-                      raise
-              github("PUT",payload)
+              for attempt in range(5):
+                  payload.pop("sha", None)
+                  try:
+                      payload["sha"] = github("GET")["sha"]
+                  except HTTPError as exc:
+                      if exc.code != 404:
+                          raise
+                  try:
+                      github("PUT",payload)
+                      break
+                  except HTTPError as exc:
+                      if exc.code != 409 or attempt == 4:
+                          raise
+                      print("GitHub write conflict; refreshing file version and retrying.")
+                      time.sleep(2 ** (attempt + 1))
           except Exception as exc:
               print("GitHub summary publication failed:", error_label(exc))
               raise SystemExit(1) from None
