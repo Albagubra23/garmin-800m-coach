@@ -1,0 +1,100 @@
+name: Reset December 2026 coach test workouts once
+on:
+  push:
+    paths:
+      - '.github/workflows/garmin-coach-reset-dec02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: garmin-workout-bridge
+  cancel-in-progress: false
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tested client
+        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.17'
+      - name: Remove only the explicitly identified coach test plans from both regions
+        env:
+          GARMIN_CN_EMAIL: ${{ secrets.GARMIN_CN_EMAIL }}
+          GARMIN_CN_PASSWORD: ${{ secrets.GARMIN_CN_PASSWORD }}
+          GARMIN_COM_EMAIL: ${{ secrets.GARMIN_COM_EMAIL }}
+          GARMIN_COM_PASSWORD: ${{ secrets.GARMIN_COM_PASSWORD }}
+        run: |
+          python -u - <<'PY'
+          import sys, unicodedata, re
+          from datetime import date
+          sys.path.insert(0, 'scripts')
+          from garmin_workout_bridge import login, library, calendar, quiet, wid
+          names = [
+            '800m Coach 同步测试',
+            'W1 D1｜恢复跑 20min',
+            'W1 D3｜有氧恢复 25min',
+            'W1 D5｜轻松有氧 25min',
+            'W1 D7｜有氧耐力 30min',
+            'W2 D1｜轻松跑 20min',
+            'W2 D3｜条件性节奏 3×4min',
+            'W2 D4｜恢复跑 20min',
+            'W2 D6｜技术速度 4×80m',
+            'W2 D7｜轻松耐力 30min',
+          ]
+          def norm(s):
+              return re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(s or ''))).casefold()
+          wanted = set(map(norm, names))
+          com_ids = set(map(str, [1780811461,1780818297,1780818307,1780818315,1780818320,1780818325,1780818336,1780818350,1780818358]))
+          start, end = date(2026,12,1), date(2026,12,31)
+          def selected(region, w):
+              return norm(w.get('workoutName')) in wanted or (region == 'COM' and wid(w) in com_ids)
+          try:
+              apis = {r: login(r) for r in ('COM','CN')}
+              # Complete discovery for both regions before any changes.
+              snapshots = {}
+              for region, api in apis.items():
+                  lib = library(api)
+                  entries = calendar(api, start, end)
+                  ids = {wid(w) for w in lib if selected(region,w)}
+                  if region == 'COM':
+                      ids |= com_ids
+                  # Confirm names on scheduled templates that are not in the library.
+                  for _, tid, _ in entries.values():
+                      if tid not in ids:
+                          w = quiet(api.get_workout_by_id, tid)
+                          if selected(region,w):
+                              ids.add(tid)
+                  targeted = {sid for sid,e in entries.items() if e[1] in ids}
+                  if any(entries[sid][2] for sid in targeted):
+                      raise RuntimeError('Protected schedule, stopping before deletion')
+                  snapshots[region] = (lib, entries, ids, targeted)
+                  print(region, 'matching templates:', sum(wid(w) in ids for w in lib), 'matching schedules:', len(targeted), flush=True)
+              for region, api in apis.items():
+                  lib, entries, ids, targeted = snapshots[region]
+                  for sid in sorted(targeted):
+                      quiet(api.unschedule_workout,sid)
+                  current = calendar(api,start,end)
+                  if any(e[1] in ids for e in current.values()):
+                      raise RuntimeError('Calendar deletion not verified')
+                  for w in lib:
+                      if wid(w) in ids:
+                          quiet(api.delete_workout,wid(w))
+                  final_lib = library(api)
+                  final_cal = calendar(api,start,end)
+                  remaining_lib = [w for w in final_lib if selected(region,w)]
+                  remaining_cal = [e for e in final_cal.values() if e[1] in ids]
+                  if remaining_lib or remaining_cal:
+                      raise RuntimeError('Coach plans still present')
+                  unrelated_before = {wid(w) for w in lib if wid(w) not in ids}
+                  unrelated_after = {wid(w) for w in final_lib}
+                  unrelated_schedules = set(entries) - targeted
+                  if not unrelated_before <= unrelated_after or not unrelated_schedules <= set(final_cal):
+                      raise RuntimeError('Unexpected unrelated data change')
+                  print(region, 'VERIFIED remaining matching templates=0, matching schedules=0; removed templates=', sum(wid(w) in ids for w in lib), 'removed schedules=',len(targeted),'unrelated preserved',flush=True)
+              print('RESET VERIFIED BOTH REGIONS',flush=True)
+          except Exception as exc:
+              print('RESET FAILED:',type(exc).__name__,flush=True)
+              sys.exit(1)
+          PY
