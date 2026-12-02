@@ -1,0 +1,60 @@
+name: Garmin API Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Test Garmin China API
+        env:
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.error
+
+          base = "https://personal.connectapi.garmin.cn"
+
+          def request(path, authorization, method="GET"):
+              req = urllib.request.Request(
+                  base + path,
+                  headers={
+                      "Authorization": authorization,
+                      "Accept": "*/*"
+                  },
+                  method=method
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.read().decode("utf-8")
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"HTTP error: {e.code}")
+
+          print("Testing Garmin authentication...")
+
+          token = request(
+              "/personalapitoken-service/personal-api/personal-api-key/token",
+              "ApiKey " + os.environ["GARMIN_API_KEY"],
+              "POST"
+          ).strip()
+
+          print("Authentication successful")
+
+          result = request(
+              "/activitylist-service/activities/search/activities?start=0&limit=1",
+              "Bearer " + token
+          )
+
+          data = json.loads(result)
+          print("Activity API connection successful")
+          print("Response type:", type(data).__name__)
+          PY
