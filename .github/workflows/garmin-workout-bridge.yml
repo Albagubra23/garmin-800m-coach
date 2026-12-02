@@ -1,0 +1,59 @@
+name: Garmin international to China workout bridge
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply calendar changes (false for read-only preview)"
+        type: boolean
+        default: true
+  push:
+    paths:
+      - '.github/workflows/garmin-workout-bridge.yml'
+      - 'scripts/garmin_workout_bridge.py'
+  schedule:
+    - cron: '30 13 * * *'
+    - cron: '0 14 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: garmin-workout-bridge
+  cancel-in-progress: false
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tested Garmin client
+        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.17'
+      - name: Mirror and independently verify 28-day calendar
+        env:
+          GARMIN_CN_EMAIL: ${{ secrets.GARMIN_CN_EMAIL }}
+          GARMIN_CN_PASSWORD: ${{ secrets.GARMIN_CN_PASSWORD }}
+          GARMIN_COM_EMAIL: ${{ secrets.GARMIN_COM_EMAIL }}
+          GARMIN_COM_PASSWORD: ${{ secrets.GARMIN_COM_PASSWORD }}
+          BRIDGE_APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply }}
+        run: python -u scripts/garmin_workout_bridge.py
+      - name: Persist ownership hashes
+        if: always()
+        shell: bash
+        run: |
+          file=data/workout-bridge-state.json
+          if [ ! -f "$file" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update workout bridge ownership hashes'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 2
+          done
+          exit 1
