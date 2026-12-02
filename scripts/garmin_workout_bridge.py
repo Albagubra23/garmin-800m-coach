@@ -200,6 +200,30 @@ def run():
     full = {sid: quiet(src.get_workout_by_id, sid) for sid in sorted({e[1] for e in source.values()})}
     for w in full.values():
         payload(w)
+    # Inspect the actual executable steps from the international calendar.
+    # No account identifiers or raw workout IDs are emitted.
+    def inspect_step(step):
+        out = {}
+        for field, enum in (("stepType","stepTypeKey"), ("endCondition","conditionTypeKey"),
+                            ("targetType","workoutTargetTypeKey")):
+            if isinstance(step.get(field), dict):
+                out[field] = step[field].get(enum)
+        for field in ("endConditionValue","targetValueOne","targetValueTwo","numberOfIterations"):
+            value = step.get(field)
+            if isinstance(value, (int, float)):
+                out[field] = value
+        for field in ("workoutSteps","steps"):
+            if isinstance(step.get(field), list):
+                out[field] = [inspect_step(child) for child in step[field]]
+        return out
+    for day, sid, _ in sorted(source.values()):
+        w = full[sid]
+        print("SOURCE CHECK", day, json.dumps({
+            "estimatedSeconds": w.get("estimatedDurationInSecs"),
+            "estimatedMeters": w.get("estimatedDistanceInMeters"),
+            "steps": [inspect_step(st) for seg in w.get("workoutSegments", [])
+                      for st in seg.get("workoutSteps", [])]
+        }, ensure_ascii=False, separators=(",", ":")), flush=True)
     names = {w["workoutName"] for w in full.values()}
     by_name = defaultdict(list)
     for w in library(dst):
