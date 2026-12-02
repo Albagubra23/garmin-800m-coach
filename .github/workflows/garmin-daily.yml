@@ -184,7 +184,9 @@ jobs:
                       if k == "activityId":
                           if isinstance(v, int):
                               out["activityKey"] = hashlib.sha256(str(v).encode()).hexdigest()[:20]
-                      elif k in ("startTimeLocal","startTimeGMT","calendarDate"):
+                      elif k == "startTimeGMT":
+                          continue
+                      elif k in ("startTimeLocal","calendarDate"):
                           if isinstance(v,str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v[:10]):
                               out["activityDate" if k != "calendarDate" else k] = v[:10]
                       elif isinstance(v,str):
@@ -215,7 +217,7 @@ jobs:
           try:
               payload = {"message":"Update daily Garmin training summary " + end,
                   "branch":"main",
-                  "content":base64.b64encode((json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\\n").encode()).decode()}
+                  "content":base64.b64encode((json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()).decode()}
               try:
                   payload["sha"] = github("GET")["sha"]
               except HTTPError as exc:
