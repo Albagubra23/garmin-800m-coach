@@ -1,0 +1,199 @@
+name: Garmin Daily Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 12 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/garmin-daily.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: garmin-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'Albagubra23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Collect and email private training summary
+        env:
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, json, ssl, smtplib
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from email.message import EmailMessage
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode
+          from urllib.error import HTTPError
+          import math
+          
+          BASE = "https://personal.connectapi.garmin.cn"
+          today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+          if today.isoformat() > "2027-03-31":
+              print("Training cycle ended; no data transmitted.")
+              raise SystemExit(0)
+          end = today.isoformat()
+          start = (today - timedelta(days=27)).isoformat()
+          recent = (today - timedelta(days=6)).isoformat()
+          errors = []
+          
+          def request(path, authorization, method="GET", params=None):
+              url = BASE + path + ("?" + urlencode(params) if params else "")
+              req = Request(url, method=method, headers={
+                  "Authorization": authorization, "Accept": "*/*"})
+              with urlopen(req, timeout=30) as response:
+                  return response.read()
+          
+          def error_label(exc):
+              return "HTTP " + str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__
+          
+          try:
+              key = os.environ["GARMIN_API_KEY"].strip()
+              if not key:
+                  raise ValueError("missing key")
+              token = request("/personalapitoken-service/personal-api/personal-api-key/token",
+                              "ApiKey " + key, "POST").decode().strip()
+              if token.count(".") != 2:
+                  raise ValueError("unexpected token format")
+              auth = "Bearer " + token
+          except Exception as exc:
+              print("Garmin authentication failed:", error_label(exc))
+              raise SystemExit(1) from None
+          
+          def get(path, params=None):
+              raw = request(path, auth, params=params)
+              return json.loads(raw) if raw else None
+          
+          def optional(label, path, params=None):
+              try:
+                  return get(path, params)
+              except Exception as exc:
+                  errors.append({"source": label, "error": error_label(exc)})
+                  return None
+          
+          # Strict allowlists: no names, notes, coordinates, GPS or account identifiers.
+          fields = set("""
+          activityId activityType activityTypeDTO typeKey startTimeLocal startTimeGMT
+          distance duration elapsedDuration movingDuration averageSpeed maxSpeed
+          averageHR maxHR minHR averageRunningCadenceInStepsPerMinute
+          maxRunningCadenceInStepsPerMinute averageRunCadence maxRunCadence
+          avgStrideLength strideLength avgGroundContactTime groundContactTime
+          avgVerticalOscillation verticalOscillation avgVerticalRatio verticalRatio
+          aerobicTrainingEffect anaerobicTrainingEffect trainingEffect activityTrainingLoad
+          trainingEffectLabel lapCount minActivityLapDuration splitSummaries splitType
+          noOfSplits maxDistance avgStepFrequency summaryDTO directWorkoutRpe
+          directWorkoutFeel recoveryHeartRate lactateThresholdBpm lactateThresholdHeartRate
+          lactateThresholdSpeed calories steps avgPower averagePower maxPower normalizedPower
+          hrTimeInZone_1 hrTimeInZone_2 hrTimeInZone_3 hrTimeInZone_4 hrTimeInZone_5
+          """.split())
+          health = set("""
+          data hrvSummaries calendarDate weeklyAvg lastNightAvg lastNight5MinHigh baseline
+          balancedLow balancedUpper lowUpper status sleepTimeSeconds napTimeSeconds
+          deepSleepSeconds lightSleepSeconds remSleepSeconds awakeSleepSeconds
+          sleepScores overall value qualifierKey heartRate restingValue minValue maxValue
+          restingHeartRate averageHR maxHR avgHeartRate bodyBattery latestValue
+          chargedValue drainedValue vo2MaxValue vO2MaxValue vo2MaxPreciseValue
+          generic cycling sport sportType
+          """.split())
+          
+          def pick(obj, allowed):
+              if isinstance(obj, dict):
+                  return {k: pick(v, allowed) for k,v in obj.items() if k in allowed}
+              if isinstance(obj, list):
+                  return [pick(v, allowed) for v in obj]
+              if isinstance(obj, float) and not math.isfinite(obj):
+                  return None
+              if isinstance(obj, str):
+                  return obj[:80]
+              return obj
+          
+          activities = []
+          complete = True
+          try:
+              for offset in range(0, 300, 50):
+                  page = get("/activitylist-service/activities/search/activities",
+                             {"start":offset, "limit":50, "startDate":start, "endDate":end})
+                  if not isinstance(page, list):
+                      raise ValueError("unexpected activity response")
+                  activities.extend(page)
+                  if len(page) < 50:
+                      break
+              else:
+                  complete = False
+          except Exception as exc:
+              print("Activity list failed:", error_label(exc))
+              raise SystemExit(1) from None
+          clean = []
+          seen = set()
+          for a in activities:
+              if not isinstance(a, dict):
+                  continue
+              ident = a.get("activityId")
+              if ident is not None and ident in seen:
+                  continue
+              if ident is not None:
+                  seen.add(ident)
+              clean.append(pick(a, fields))
+          clean.sort(key=lambda a: str(a.get("startTimeLocal", "")), reverse=True)
+          details = []
+          for a in [a for a in clean if str(a.get("startTimeLocal",""))[:10] >= recent][:12]:
+              ident = a.get("activityId")
+              if not isinstance(ident, int) or ident <= 0:
+                  continue
+              d = optional("activity_detail", "/activity-service/activity/" + str(ident))
+              if isinstance(d, dict):
+                  details.append(pick(d, fields))
+          params = {"startDate":recent, "endDate":end}
+          recovery = {
+              "hrv": pick(optional("hrv", f"/hrv-service/hrv/daily/{recent}/{end}"), health),
+              "sleep": pick(optional("sleep", "/sleep-service/sleep/dailySleepSummariesByDate", params), health),
+              "daily_summary": pick(optional("daily_summary", "/usersummary-service/v2/dailysummaries", params), health),
+              "vo2max": pick(optional("vo2max", f"/metrics-service/metrics/maxmet/daily/{recent}/{end}"), health),
+          }
+          report = {
+              "schema": "garmin-coach-v1",
+              "date_local": end,
+              "generated_at": datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),
+              "timezone": "Asia/Shanghai",
+              "activity_period": [start, end],
+              "activity_pagination_complete": complete,
+              "activity_count": len(clean),
+              "units": {"distance":"m","duration":"s","speed":"m/s","heart_rate":"bpm","hrv":"ms"},
+              "activities": clean,
+              "recent_details": details,
+              "recovery_period": [recent,end],
+              "recovery": recovery,
+              "optional_endpoint_errors": errors,
+              "limitations": "splitSummaries are aggregate split types, not individual laps. Missing fields are not zero. No raw FIT laps in v1. No location or credentials included."
+          }
+          try:
+              address = os.environ["GMAIL_ADDRESS"].strip()
+              password = "".join(os.environ["GMAIL_APP_PASSWORD"].split())
+              if not address or not password:
+                  raise ValueError("missing email credential")
+              msg = EmailMessage()
+              msg["From"] = address
+              msg["To"] = address
+              msg["Subject"] = "[Garmin Coach] " + end
+              msg.set_content(json.dumps(report, ensure_ascii=False, separators=(",",":")))
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30,
+                                    context=ssl.create_default_context()) as smtp:
+                  smtp.login(address, password)
+                  smtp.send_message(msg)
+          except Exception as exc:
+              print("Email delivery failed:", error_label(exc))
+              raise SystemExit(1) from None
+          print("Garmin report sent to configured mailbox.")
+          print("Optional API failures:", len(errors))
+          PY
