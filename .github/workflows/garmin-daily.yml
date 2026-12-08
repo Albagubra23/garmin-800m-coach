@@ -3,7 +3,8 @@ name: Garmin Daily Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 12 * * *'
+    - cron: '30 15 * * *'
+    - cron: '0 1 * * *'
   push:
     branches: [main]
     paths:
