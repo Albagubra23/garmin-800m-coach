@@ -23,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Install FIT parser
+        continue-on-error: true
+        run: python3 -m pip install --disable-pip-version-check 'fitdecode==0.10.0'
       - name: Collect and publish training summary
         env:
           GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
@@ -35,7 +38,7 @@ jobs:
           from urllib.request import Request, urlopen
           from urllib.parse import urlencode
           from urllib.error import HTTPError
-          import math
+          import math, io, zipfile
           
           BASE = "https://personal.connectapi.garmin.cn"
           today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
@@ -146,6 +149,65 @@ jobs:
               clean.append(pick(a, fields))
           clean = [a for a in clean if start <= str(a.get('startTimeLocal', ''))[:10] <= end]
           clean.sort(key=lambda a: str(a.get("startTimeLocal", "")), reverse=True)
+          # Decode original FIT locally; publish only numeric lap/km summaries, never raw files or coordinates.
+          def fit_splits(ident):
+              import fitdecode
+              raw = request("/download-service/files/activity/" + str(ident), auth)
+              if zipfile.is_zipfile(io.BytesIO(raw)):
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      candidates = [i for i in z.infolist() if i.filename.lower().endswith(".fit") and i.file_size <= 30_000_000]
+                      if not candidates:
+                          raise ValueError("no FIT member")
+                      raw = z.read(max(candidates, key=lambda i: i.file_size))
+              if len(raw) > 30_000_000:
+                  raise ValueError("FIT too large")
+              laps, records = [], []
+              def number(v):
+                  return v if isinstance(v, (int,float)) and math.isfinite(v) else None
+              lap_fields = ("total_distance","total_timer_time","total_elapsed_time","avg_speed","enhanced_avg_speed","avg_heart_rate","max_heart_rate","avg_power","avg_running_cadence","avg_cadence","total_ascent","total_descent")
+              with fitdecode.FitReader(io.BytesIO(raw)) as fit:
+                  for frame in fit:
+                      if not isinstance(frame, fitdecode.FitDataMessage):
+                          continue
+                      if frame.name == "lap":
+                          values = {k:number(frame.get_value(k, fallback=None)) for k in lap_fields}
+                          laps.append({"lap":len(laps)+1, **{k:v for k,v in values.items() if v is not None}})
+                      elif frame.name == "record":
+                          ts = frame.get_value("timestamp", fallback=None)
+                          dist = number(frame.get_value("distance", fallback=None))
+                          if ts is not None and dist is not None:
+                              records.append((dist,ts,number(frame.get_value("heart_rate",fallback=None)),number(frame.get_value("power",fallback=None)),number(frame.get_value("cadence",fallback=None))))
+              # Estimate distance-based splits from cumulative distance and recorded timestamps.
+              # Elapsed time includes pauses; sample means are not time-weighted.
+              kms = []
+              if len(records) >= 2:
+                  start_d,start_t = records[0][:2]
+                  boundary = start_d + 1000
+                  prev_t = start_t
+                  samples = [[],[],[]]
+                  for i in range(1,len(records)):
+                      d,t,*vals = records[i]
+                      pd,pt = records[i-1][:2]
+                      if d < pd or t < pt:
+                          continue
+                      while d >= boundary and d > pd:
+                          bt = pt + (t-pt)*((boundary-pd)/(d-pd))
+                          row = {"km":len(kms)+1,"distance_m":1000,"elapsed_s":round((bt-prev_t).total_seconds(),2)}
+                          for k,arr in zip(("avg_heart_rate","avg_power","avg_cadence"),samples):
+                              if arr: row[k] = round(sum(arr)/len(arr),2)
+                          kms.append(row)
+                          boundary += 1000
+                          prev_t = bt
+                          samples = [[],[],[]]
+                      for arr,v in zip(samples,vals):
+                          if v is not None: arr.append(v)
+                  remainder = records[-1][0] - (boundary-1000)
+                  if remainder > 1:
+                      row = {"km":len(kms)+1,"distance_m":round(remainder,2),"elapsed_s":round((records[-1][1]-prev_t).total_seconds(),2)}
+                      for k,arr in zip(("avg_heart_rate","avg_power","avg_cadence"),samples):
+                          if arr: row[k] = round(sum(arr)/len(arr),2)
+                      kms.append(row)
+              return {"fit_laps":laps,"km_splits_elapsed":kms}
           details = []
           for a in [a for a in clean if str(a.get("startTimeLocal",""))[:10] >= recent][:12]:
               ident = a.get("activityId")
@@ -153,7 +215,14 @@ jobs:
                   continue
               d = optional("activity_detail", "/activity-service/activity/" + str(ident))
               if isinstance(d, dict):
-                  details.append(pick(d, fields))
+                  entry = pick(d, fields)
+                  kind = (a.get('activityType') or {}).get('typeKey','')
+                  if 'running' in kind and (a.get('distance') or 0) >= 200:
+                      try:
+                          entry.update(fit_splits(ident))
+                      except Exception as exc:
+                          errors.append({'source':'fit_splits','error':error_label(exc)})
+                  details.append(entry)
           params = {"startDate":recent, "endDate":end}
           recovery = {
               "hrv": pick(optional("hrv", f"/hrv-service/hrv/daily/{recent}/{end}"), health),
@@ -175,7 +244,7 @@ jobs:
               "recovery_period": [recent,end],
               "recovery": recovery,
               "optional_endpoint_errors": errors,
-              "limitations": "splitSummaries are aggregate split types, not individual laps. Missing fields are not zero. No raw FIT laps in v1. No location or credentials included."
+              "limitations": "splitSummaries are aggregate split types, not individual laps. Missing fields are not zero. FIT laps and estimated distance-based elapsed splits where available; raw FIT is never published. No location or credentials included."
           }
           # Publish only whitelisted training statistics; remove precise times and raw IDs.
           def public_value(obj):
