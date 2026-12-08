@@ -11,8 +11,8 @@ on:
       - '.github/workflows/garmin-workout-bridge.yml'
       - 'scripts/garmin_workout_bridge.py'
   schedule:
-    - cron: '30 16 * * *'
-    - cron: '0 17 * * *'
+    - cron: '0 2 * * *'
+    - cron: '30 2 * * *'
 permissions:
   contents: write
 concurrency:
