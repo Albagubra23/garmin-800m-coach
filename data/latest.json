@@ -1,11 +1,11 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-08",
-  "generated_at": "2026-12-08T22:37:24.719637+08:00",
+  "date_local": "2026-12-09",
+  "generated_at": "2026-12-09T09:23:05.512694+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-11",
-    "2026-12-08"
+    "2026-11-12",
+    "2026-12-09"
   ],
   "activity_pagination_complete": true,
   "activity_count": 11,
@@ -1117,24 +1117,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-02",
-    "2026-12-08"
+    "2026-12-03",
+    "2026-12-09"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-02",
-          "weeklyAvg": 84,
-          "lastNightAvg": 84,
-          "lastNight5MinHigh": 121,
-          "baseline": {
-            "lowUpper": 83,
-            "balancedLow": 88,
-            "balancedUpper": 108
-          },
-          "status": "UNBALANCED"
-        },
         {
           "calendarDate": "2026-12-03",
           "weeklyAvg": 85,
@@ -1206,26 +1194,22 @@
             "balancedUpper": 105
           },
           "status": "BALANCED"
+        },
+        {
+          "calendarDate": "2026-12-09",
+          "weeklyAvg": 94,
+          "lastNightAvg": 83,
+          "lastNight5MinHigh": 138,
+          "baseline": {
+            "lowUpper": 82,
+            "balancedLow": 86,
+            "balancedUpper": 104
+          },
+          "status": "BALANCED"
         }
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-02",
-        "sleepTimeSeconds": 20040,
-        "napTimeSeconds": 0,
-        "deepSleepSeconds": 5040,
-        "lightSleepSeconds": 13260,
-        "remSleepSeconds": 1740,
-        "awakeSleepSeconds": 4200,
-        "avgHeartRate": 48.0,
-        "sleepScores": {
-          "overall": {
-            "value": 50,
-            "qualifierKey": "POOR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-03",
         "sleepTimeSeconds": 23340,
@@ -1313,25 +1297,26 @@
             "qualifierKey": "POOR"
           }
         }
+      },
+      {
+        "calendarDate": "2026-12-09",
+        "sleepTimeSeconds": 20700,
+        "napTimeSeconds": 0,
+        "deepSleepSeconds": 3060,
+        "lightSleepSeconds": 17640,
+        "remSleepSeconds": 0,
+        "awakeSleepSeconds": 2280,
+        "avgHeartRate": 58.0,
+        "sleepScores": {
+          "overall": {
+            "value": 54,
+            "qualifierKey": "POOR"
+          }
+        }
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-02",
-          "heartRate": {
-            "minValue": 40,
-            "maxValue": 122,
-            "restingValue": 43
-          },
-          "bodyBattery": {
-            "minValue": 5,
-            "maxValue": 70,
-            "chargedValue": 65,
-            "drainedValue": 65,
-            "latestValue": 5
-          }
-        },
         {
           "calendarDate": "2026-12-03",
           "heartRate": {
@@ -1420,6 +1405,21 @@
             "chargedValue": 70,
             "drainedValue": 70,
             "latestValue": 5
+          }
+        },
+        {
+          "calendarDate": "2026-12-09",
+          "heartRate": {
+            "minValue": 46,
+            "maxValue": 80,
+            "restingValue": 47
+          },
+          "bodyBattery": {
+            "minValue": 5,
+            "maxValue": 57,
+            "chargedValue": 52,
+            "drainedValue": 0,
+            "latestValue": 57
           }
         }
       ]
