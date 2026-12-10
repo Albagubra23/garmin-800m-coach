@@ -1,7 +1,7 @@
 {
   "schema": "garmin-coach-v1",
   "date_local": "2026-12-10",
-  "generated_at": "2026-12-10T10:12:09.799309+08:00",
+  "generated_at": "2026-12-10T13:52:22.379714+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
     "2026-11-13",
@@ -1331,8 +1331,8 @@
             "minValue": 5,
             "maxValue": 73,
             "chargedValue": 68,
-            "drainedValue": 24,
-            "latestValue": 49
+            "drainedValue": 25,
+            "latestValue": 48
           }
         }
       ]
