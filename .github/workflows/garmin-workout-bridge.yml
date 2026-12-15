@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - '.github/workflows/garmin-workout-bridge.yml'
+      - '.github/triggers/garmin-bridge.json'
       - 'scripts/garmin_workout_bridge.py'
   schedule:
     - cron: '0 2 * * *'
