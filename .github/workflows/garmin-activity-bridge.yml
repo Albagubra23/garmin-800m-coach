@@ -1,0 +1,39 @@
+name: Garmin China to international activity bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/garmin-activity-bridge.yml'
+      - 'scripts/garmin_activity_bridge.py'
+      - '.github/triggers/garmin-collect.json'
+  schedule:
+    - cron: '18 1 * * *'
+    - cron: '42 15 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: garmin-activity-bridge
+  cancel-in-progress: false
+jobs:
+  bridge:
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'Albagubra23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tested Garmin client
+        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.17'
+      - name: Copy and verify original activities
+        env:
+          GARMIN_CN_EMAIL: ${{ secrets.GARMIN_CN_EMAIL }}
+          GARMIN_CN_PASSWORD: ${{ secrets.GARMIN_CN_PASSWORD }}
+          GARMIN_COM_EMAIL: ${{ secrets.GARMIN_COM_EMAIL }}
+          GARMIN_COM_PASSWORD: ${{ secrets.GARMIN_COM_PASSWORD }}
+        run: python -u scripts/garmin_activity_bridge.py
