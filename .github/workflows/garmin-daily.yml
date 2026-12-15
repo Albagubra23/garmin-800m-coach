@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/garmin-daily.yml'
+      - '.github/triggers/garmin-collect.json'
 
 permissions:
   contents: write
