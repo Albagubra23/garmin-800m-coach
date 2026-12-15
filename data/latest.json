@@ -1,11 +1,11 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-15",
-  "generated_at": "2026-12-15T20:07:59.644684+08:00",
+  "date_local": "2026-12-16",
+  "generated_at": "2026-12-16T04:15:35.494228+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-18",
-    "2026-12-15"
+    "2026-11-19",
+    "2026-12-16"
   ],
   "activity_pagination_complete": true,
   "activity_count": 9,
@@ -855,24 +855,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-09",
-    "2026-12-15"
+    "2026-12-10",
+    "2026-12-16"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-09",
-          "weeklyAvg": 94,
-          "lastNightAvg": 83,
-          "lastNight5MinHigh": 138,
-          "baseline": {
-            "lowUpper": 82,
-            "balancedLow": 86,
-            "balancedUpper": 104
-          },
-          "status": "BALANCED"
-        },
         {
           "calendarDate": "2026-12-10",
           "weeklyAvg": 95,
@@ -948,22 +936,6 @@
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-09",
-        "sleepTimeSeconds": 20700,
-        "napTimeSeconds": 0,
-        "deepSleepSeconds": 3060,
-        "lightSleepSeconds": 17640,
-        "remSleepSeconds": 0,
-        "awakeSleepSeconds": 2280,
-        "avgHeartRate": 58.0,
-        "sleepScores": {
-          "overall": {
-            "value": 54,
-            "qualifierKey": "POOR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-10",
         "sleepTimeSeconds": 25620,
@@ -1059,25 +1031,18 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-09",
-          "heartRate": {
-            "minValue": 46,
-            "maxValue": 133,
-            "restingValue": 47
-          },
-          "bodyBattery": {
-            "minValue": 5,
-            "maxValue": 57,
-            "chargedValue": 52,
-            "drainedValue": 52,
-            "latestValue": 5
-          }
-        },
         {
           "calendarDate": "2026-12-10",
           "heartRate": {
