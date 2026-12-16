@@ -1,6 +1,5 @@
 {
   "kind": "bridge",
-  "requested_date": "2026-12-15",
-  "source": "chatgpt-bridge",
-  "reason": "revised-training-after-activity-sync"
+  "requested_date": "2026-12-16",
+  "source": "chatgpt-bridge"
 }
