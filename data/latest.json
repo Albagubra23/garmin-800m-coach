@@ -1,11 +1,11 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-16",
-  "generated_at": "2026-12-16T20:18:54.182926+08:00",
+  "date_local": "2026-12-17",
+  "generated_at": "2026-12-17T06:43:48.714338+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-19",
-    "2026-12-16"
+    "2026-11-20",
+    "2026-12-17"
   ],
   "activity_pagination_complete": true,
   "activity_count": 9,
@@ -855,24 +855,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-10",
-    "2026-12-16"
+    "2026-12-11",
+    "2026-12-17"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-10",
-          "weeklyAvg": 95,
-          "lastNightAvg": 94,
-          "lastNight5MinHigh": 142,
-          "baseline": {
-            "lowUpper": 82,
-            "balancedLow": 86,
-            "balancedUpper": 104
-          },
-          "status": "BALANCED"
-        },
         {
           "calendarDate": "2026-12-11",
           "weeklyAvg": 94,
@@ -936,22 +924,6 @@
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-10",
-        "sleepTimeSeconds": 25620,
-        "napTimeSeconds": 0,
-        "deepSleepSeconds": 3660,
-        "lightSleepSeconds": 17520,
-        "remSleepSeconds": 4440,
-        "awakeSleepSeconds": 1680,
-        "avgHeartRate": 53.0,
-        "sleepScores": {
-          "overall": {
-            "value": 79,
-            "qualifierKey": "FAIR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-11",
         "sleepTimeSeconds": 25020,
@@ -1043,21 +1015,6 @@
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-10",
-          "heartRate": {
-            "minValue": 43,
-            "maxValue": 132,
-            "restingValue": 46
-          },
-          "bodyBattery": {
-            "minValue": 5,
-            "maxValue": 73,
-            "chargedValue": 76,
-            "drainedValue": 62,
-            "latestValue": 19
-          }
-        },
         {
           "calendarDate": "2026-12-11",
           "heartRate": {
