@@ -1,14 +1,14 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-18",
-  "generated_at": "2026-12-18T14:29:40.964094+08:00",
+  "date_local": "2026-12-19",
+  "generated_at": "2026-12-19T03:55:30.825293+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
   ],
   "activity_pagination_complete": true,
-  "activity_count": 9,
+  "activity_count": 7,
   "units": {
     "distance": "m",
     "duration": "s",
@@ -442,86 +442,6 @@
       "hrTimeInZone_3": 0.0,
       "hrTimeInZone_4": 0.0,
       "hrTimeInZone_5": 0.0
-    },
-    {
-      "activityKey": "d9d9d26cf8cc322364b5",
-      "activityDate": "2026-11-21",
-      "activityType": {
-        "typeKey": "breathwork"
-      },
-      "duration": 310.2669982910156,
-      "elapsedDuration": 310.2669982910156,
-      "movingDuration": 0.0,
-      "averageHR": 73.0,
-      "maxHR": 87.0,
-      "aerobicTrainingEffect": 0.0,
-      "anaerobicTrainingEffect": 0.0,
-      "lapCount": 77,
-      "trainingEffectLabel": "UNKNOWN",
-      "activityTrainingLoad": 0.3471832275390625,
-      "minActivityLapDuration": 4.0,
-      "splitSummaries": [
-        {
-          "noOfSplits": 1,
-          "duration": 6.285999774932861,
-          "splitType": "INTERVAL_WARMUP"
-        },
-        {
-          "noOfSplits": 38,
-          "duration": 152.0,
-          "splitType": "INTERVAL_ACTIVE"
-        },
-        {
-          "noOfSplits": 38,
-          "duration": 151.97900390625,
-          "splitType": "INTERVAL_RECOVERY"
-        }
-      ],
-      "hrTimeInZone_1": 0.0,
-      "hrTimeInZone_2": 0.0,
-      "hrTimeInZone_3": 0.0,
-      "hrTimeInZone_4": 0.0,
-      "hrTimeInZone_5": 0.0
-    },
-    {
-      "activityKey": "3b2743583a224d91a689",
-      "activityDate": "2026-11-21",
-      "activityType": {
-        "typeKey": "breathwork"
-      },
-      "duration": 345.7699890136719,
-      "elapsedDuration": 349.74798583984375,
-      "movingDuration": 0.0,
-      "averageHR": 74.0,
-      "maxHR": 93.0,
-      "aerobicTrainingEffect": 0.0,
-      "anaerobicTrainingEffect": 0.0,
-      "lapCount": 78,
-      "trainingEffectLabel": "UNKNOWN",
-      "activityTrainingLoad": 0.4509124755859375,
-      "minActivityLapDuration": 4.0,
-      "splitSummaries": [
-        {
-          "noOfSplits": 1,
-          "duration": 30.0,
-          "splitType": "INTERVAL_WARMUP"
-        },
-        {
-          "noOfSplits": 38,
-          "duration": 152.0,
-          "splitType": "INTERVAL_ACTIVE"
-        },
-        {
-          "noOfSplits": 38,
-          "duration": 163.73300170898438,
-          "splitType": "INTERVAL_RECOVERY"
-        }
-      ],
-      "hrTimeInZone_1": 0.0,
-      "hrTimeInZone_2": 0.0,
-      "hrTimeInZone_3": 0.0,
-      "hrTimeInZone_4": 0.0,
-      "hrTimeInZone_5": 0.0
     }
   ],
   "recent_details": [
@@ -855,24 +775,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-12",
-    "2026-12-18"
+    "2026-12-13",
+    "2026-12-19"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-12",
-          "weeklyAvg": 94,
-          "lastNightAvg": 97,
-          "lastNight5MinHigh": 141,
-          "baseline": {
-            "lowUpper": 83,
-            "balancedLow": 87,
-            "balancedUpper": 104
-          },
-          "status": "BALANCED"
-        },
         {
           "calendarDate": "2026-12-13",
           "weeklyAvg": 96,
@@ -924,22 +832,6 @@
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-12",
-        "sleepTimeSeconds": 20880,
-        "napTimeSeconds": 1740,
-        "deepSleepSeconds": 2520,
-        "lightSleepSeconds": 13980,
-        "remSleepSeconds": 4380,
-        "awakeSleepSeconds": 2220,
-        "avgHeartRate": 52.0,
-        "sleepScores": {
-          "overall": {
-            "value": 69,
-            "qualifierKey": "FAIR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-13",
         "sleepTimeSeconds": 23760,
@@ -1019,25 +911,18 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-12",
-          "heartRate": {
-            "minValue": 42,
-            "maxValue": 137,
-            "restingValue": 45
-          },
-          "bodyBattery": {
-            "minValue": 5,
-            "maxValue": 65,
-            "chargedValue": 65,
-            "drainedValue": 59,
-            "latestValue": 11
-          }
-        },
         {
           "calendarDate": "2026-12-13",
           "heartRate": {
@@ -1101,16 +986,31 @@
         {
           "calendarDate": "2026-12-18",
           "heartRate": {
-            "minValue": 42,
-            "maxValue": 101,
-            "restingValue": 44
+            "minValue": 41,
+            "maxValue": 108,
+            "restingValue": 42
           },
           "bodyBattery": {
             "minValue": 15,
             "maxValue": 91,
-            "chargedValue": 76,
-            "drainedValue": 15,
-            "latestValue": 78
+            "chargedValue": 102,
+            "drainedValue": 76,
+            "latestValue": 43
+          }
+        },
+        {
+          "calendarDate": "2026-12-19",
+          "heartRate": {
+            "minValue": 41,
+            "maxValue": 61,
+            "restingValue": 42
+          },
+          "bodyBattery": {
+            "minValue": 43,
+            "maxValue": 63,
+            "chargedValue": 20,
+            "drainedValue": 0,
+            "latestValue": 63
           }
         }
       ]
