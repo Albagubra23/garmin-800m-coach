@@ -1,11 +1,11 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-19",
-  "generated_at": "2026-12-19T14:06:38.313430+08:00",
+  "date_local": "2026-12-20",
+  "generated_at": "2026-12-20T03:13:17.260094+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-22",
-    "2026-12-19"
+    "2026-11-23",
+    "2026-12-20"
   ],
   "activity_pagination_complete": true,
   "activity_count": 7,
@@ -775,24 +775,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-13",
-    "2026-12-19"
+    "2026-12-14",
+    "2026-12-20"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-13",
-          "weeklyAvg": 96,
-          "lastNightAvg": 102,
-          "lastNight5MinHigh": 134,
-          "baseline": {
-            "lowUpper": 83,
-            "balancedLow": 87,
-            "balancedUpper": 104
-          },
-          "status": "BALANCED"
-        },
         {
           "calendarDate": "2026-12-14",
           "weeklyAvg": 96,
@@ -844,22 +832,6 @@
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-13",
-        "sleepTimeSeconds": 23760,
-        "napTimeSeconds": 0,
-        "deepSleepSeconds": 6960,
-        "lightSleepSeconds": 12960,
-        "remSleepSeconds": 3840,
-        "awakeSleepSeconds": 1980,
-        "avgHeartRate": 45.0,
-        "sleepScores": {
-          "overall": {
-            "value": 73,
-            "qualifierKey": "FAIR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-14",
         "sleepTimeSeconds": 22800,
@@ -939,25 +911,18 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-13",
-          "heartRate": {
-            "minValue": 39,
-            "maxValue": 160,
-            "restingValue": 39
-          },
-          "bodyBattery": {
-            "minValue": 10,
-            "maxValue": 92,
-            "chargedValue": 83,
-            "drainedValue": 77,
-            "latestValue": 17
-          }
-        },
         {
           "calendarDate": "2026-12-14",
           "heartRate": {
@@ -1022,15 +987,30 @@
           "calendarDate": "2026-12-19",
           "heartRate": {
             "minValue": 40,
-            "maxValue": 83,
+            "maxValue": 119,
             "restingValue": 42
           },
           "bodyBattery": {
-            "minValue": 43,
+            "minValue": 8,
             "maxValue": 99,
-            "chargedValue": 56,
-            "drainedValue": 3,
-            "latestValue": 96
+            "chargedValue": 57,
+            "drainedValue": 92,
+            "latestValue": 8
+          }
+        },
+        {
+          "calendarDate": "2026-12-20",
+          "heartRate": {
+            "minValue": 59,
+            "maxValue": 74,
+            "restingValue": 48
+          },
+          "bodyBattery": {
+            "minValue": 7,
+            "maxValue": 8,
+            "chargedValue": 0,
+            "drainedValue": 1,
+            "latestValue": 7
           }
         }
       ]
