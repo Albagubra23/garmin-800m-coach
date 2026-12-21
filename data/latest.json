@@ -1,7 +1,7 @@
 {
   "schema": "garmin-coach-v1",
   "date_local": "2026-12-21",
-  "generated_at": "2026-12-21T03:26:48.194749+08:00",
+  "generated_at": "2026-12-21T15:10:38.847996+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
     "2026-11-24",
@@ -963,6 +963,18 @@
             "balancedUpper": 104
           },
           "status": "BALANCED"
+        },
+        {
+          "calendarDate": "2026-12-21",
+          "weeklyAvg": 102,
+          "lastNightAvg": 100,
+          "lastNight5MinHigh": 138,
+          "baseline": {
+            "lowUpper": 84,
+            "balancedLow": 88,
+            "balancedUpper": 104
+          },
+          "status": "BALANCED"
         }
       ]
     },
@@ -1048,12 +1060,20 @@
         }
       },
       {
-        "sleepTimeSeconds": null,
-        "napTimeSeconds": null,
-        "deepSleepSeconds": null,
-        "lightSleepSeconds": null,
-        "remSleepSeconds": null,
-        "awakeSleepSeconds": null
+        "calendarDate": "2026-12-21",
+        "sleepTimeSeconds": 25860,
+        "napTimeSeconds": 0,
+        "deepSleepSeconds": 5940,
+        "lightSleepSeconds": 18600,
+        "remSleepSeconds": 1320,
+        "awakeSleepSeconds": 1800,
+        "avgHeartRate": 47.0,
+        "sleepScores": {
+          "overall": {
+            "value": 67,
+            "qualifierKey": "FAIR"
+          }
+        }
       }
     ],
     "daily_summary": {
@@ -1136,16 +1156,16 @@
         {
           "calendarDate": "2026-12-21",
           "heartRate": {
-            "minValue": 45,
-            "maxValue": 83,
-            "restingValue": 45
+            "minValue": 41,
+            "maxValue": 93,
+            "restingValue": 42
           },
           "bodyBattery": {
             "minValue": 13,
-            "maxValue": 31,
-            "chargedValue": 18,
-            "drainedValue": 0,
-            "latestValue": 31
+            "maxValue": 94,
+            "chargedValue": 81,
+            "drainedValue": 34,
+            "latestValue": 60
           }
         }
       ]
