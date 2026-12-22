@@ -1,7 +1,7 @@
 {
   "schema": "garmin-coach-v1",
   "date_local": "2026-12-22",
-  "generated_at": "2026-12-22T06:41:45.886140+08:00",
+  "generated_at": "2026-12-22T15:29:39.756436+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
     "2026-11-25",
@@ -1262,6 +1262,18 @@
             "balancedUpper": 104
           },
           "status": "BALANCED"
+        },
+        {
+          "calendarDate": "2026-12-22",
+          "weeklyAvg": 100,
+          "lastNightAvg": 94,
+          "lastNight5MinHigh": 123,
+          "baseline": {
+            "lowUpper": 84,
+            "balancedLow": 88,
+            "balancedUpper": 104
+          },
+          "status": "BALANCED"
         }
       ]
     },
@@ -1347,12 +1359,20 @@
         }
       },
       {
-        "sleepTimeSeconds": null,
-        "napTimeSeconds": null,
-        "deepSleepSeconds": null,
-        "lightSleepSeconds": null,
-        "remSleepSeconds": null,
-        "awakeSleepSeconds": null
+        "calendarDate": "2026-12-22",
+        "sleepTimeSeconds": 23760,
+        "napTimeSeconds": 0,
+        "deepSleepSeconds": 7800,
+        "lightSleepSeconds": 12720,
+        "remSleepSeconds": 3240,
+        "awakeSleepSeconds": 2340,
+        "avgHeartRate": 44.0,
+        "sleepScores": {
+          "overall": {
+            "value": 65,
+            "qualifierKey": "FAIR"
+          }
+        }
       }
     ],
     "daily_summary": {
@@ -1430,6 +1450,21 @@
             "chargedValue": 81,
             "drainedValue": 69,
             "latestValue": 25
+          }
+        },
+        {
+          "calendarDate": "2026-12-22",
+          "heartRate": {
+            "minValue": 40,
+            "maxValue": 108,
+            "restingValue": 40
+          },
+          "bodyBattery": {
+            "minValue": 23,
+            "maxValue": 95,
+            "chargedValue": 72,
+            "drainedValue": 2,
+            "latestValue": 94
           }
         }
       ]
