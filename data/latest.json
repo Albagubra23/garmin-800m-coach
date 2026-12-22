@@ -1,14 +1,14 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-22",
-  "generated_at": "2026-12-22T15:29:39.756436+08:00",
+  "date_local": "2026-12-23",
+  "generated_at": "2026-12-23T04:56:55.107366+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-26",
+    "2026-12-23"
   ],
   "activity_pagination_complete": true,
-  "activity_count": 9,
+  "activity_count": 8,
   "units": {
     "distance": "m",
     "duration": "s",
@@ -596,46 +596,6 @@
       "hrTimeInZone_3": 0.0,
       "hrTimeInZone_4": 0.0,
       "hrTimeInZone_5": 0.0
-    },
-    {
-      "activityKey": "d65d1bbfd7c3dd1a8782",
-      "activityDate": "2026-11-25",
-      "activityType": {
-        "typeKey": "breathwork"
-      },
-      "duration": 305.8160095214844,
-      "elapsedDuration": 305.8160095214844,
-      "movingDuration": 0.0,
-      "averageHR": 57.0,
-      "maxHR": 74.0,
-      "aerobicTrainingEffect": 0.0,
-      "anaerobicTrainingEffect": 0.0,
-      "lapCount": 77,
-      "trainingEffectLabel": "UNKNOWN",
-      "activityTrainingLoad": 0.0185546875,
-      "minActivityLapDuration": 1.815999984741211,
-      "splitSummaries": [
-        {
-          "noOfSplits": 38,
-          "duration": 152.0,
-          "splitType": "INTERVAL_ACTIVE"
-        },
-        {
-          "noOfSplits": 1,
-          "duration": 1.8329999446868896,
-          "splitType": "INTERVAL_WARMUP"
-        },
-        {
-          "noOfSplits": 38,
-          "duration": 151.96299743652344,
-          "splitType": "INTERVAL_RECOVERY"
-        }
-      ],
-      "hrTimeInZone_1": 0.0,
-      "hrTimeInZone_2": 0.0,
-      "hrTimeInZone_3": 0.0,
-      "hrTimeInZone_4": 0.0,
-      "hrTimeInZone_5": 0.0
     }
   ],
   "recent_details": [
@@ -1209,8 +1169,8 @@
     }
   ],
   "recovery_period": [
-    "2026-12-16",
-    "2026-12-22"
+    "2026-12-17",
+    "2026-12-23"
   ],
   "recovery": {
     "hrv": {
@@ -1278,14 +1238,6 @@
       ]
     },
     "sleep": [
-      {
-        "sleepTimeSeconds": null,
-        "napTimeSeconds": null,
-        "deepSleepSeconds": null,
-        "lightSleepSeconds": null,
-        "remSleepSeconds": null,
-        "awakeSleepSeconds": null
-      },
       {
         "sleepTimeSeconds": null,
         "napTimeSeconds": null,
@@ -1373,6 +1325,14 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
