@@ -1,11 +1,11 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-23",
-  "generated_at": "2026-12-23T15:09:30.854177+08:00",
+  "date_local": "2026-12-24",
+  "generated_at": "2026-12-24T04:50:04.232684+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-26",
-    "2026-12-23"
+    "2026-11-27",
+    "2026-12-24"
   ],
   "activity_pagination_complete": true,
   "activity_count": 10,
@@ -17,6 +17,87 @@
     "hrv": "ms"
   },
   "activities": [
+    {
+      "activityKey": "fde56a291d7bd94ceb7e",
+      "activityDate": "2026-12-23",
+      "activityType": {
+        "typeKey": "running"
+      },
+      "distance": 3004.419921875,
+      "duration": 833.8679809570312,
+      "elapsedDuration": 1024.7559814453125,
+      "movingDuration": 830.4289911985397,
+      "averageSpeed": 3.6029999256134038,
+      "maxSpeed": 5.617000102996826,
+      "calories": 202.0,
+      "averageHR": 152.0,
+      "maxHR": 188.0,
+      "averageRunningCadenceInStepsPerMinute": 174.515625,
+      "maxRunningCadenceInStepsPerMinute": 189.0,
+      "steps": 2444,
+      "avgPower": 372.0,
+      "maxPower": 534.0,
+      "aerobicTrainingEffect": 2.799999952316284,
+      "anaerobicTrainingEffect": 2.5,
+      "avgVerticalOscillation": 8.919999694824218,
+      "avgGroundContactTime": 237.1999969482422,
+      "avgStrideLength": 122.15999755859376,
+      "avgVerticalRatio": 7.400000095367432,
+      "lapCount": 4,
+      "trainingEffectLabel": "TEMPO",
+      "activityTrainingLoad": 96.72624206542969,
+      "minActivityLapDuration": 0.9129999876022339,
+      "splitSummaries": [
+        {
+          "noOfSplits": 1,
+          "duration": 833.8679809570312,
+          "splitType": "INTERVAL_ACTIVE",
+          "maxDistance": 3004,
+          "distance": 3004.419921875,
+          "averageSpeed": 3.6029999256134033,
+          "maxSpeed": 5.617000102996826,
+          "avgStepFrequency": 174.515625,
+          "verticalRatio": 7.400000095367432,
+          "verticalOscillation": 8.919999694824218,
+          "avgGroundContactTime": 237.1999969482422
+        },
+        {
+          "noOfSplits": 4,
+          "duration": 0.0,
+          "splitType": "RWD_STAND"
+        },
+        {
+          "noOfSplits": 3,
+          "duration": 825.405029296875,
+          "splitType": "RWD_RUN",
+          "maxDistance": 1669,
+          "distance": 2983.0400390625,
+          "averageSpeed": 3.614000082015991,
+          "maxSpeed": 5.617000102996826,
+          "avgStepFrequency": 175.796875,
+          "verticalRatio": 7.400000095367432,
+          "verticalOscillation": 8.94000015258789,
+          "avgGroundContactTime": 237.1999969482422
+        },
+        {
+          "noOfSplits": 5,
+          "duration": 8.442999839782715,
+          "splitType": "RWD_WALK",
+          "maxDistance": 11,
+          "distance": 21.3799991607666,
+          "averageSpeed": 2.5320000648498535,
+          "maxSpeed": 1.9500000476837158,
+          "avgStepFrequency": 102.1875,
+          "verticalRatio": 6.610000133514404,
+          "verticalOscillation": 5.80999984741211
+        }
+      ],
+      "hrTimeInZone_1": 25.0,
+      "hrTimeInZone_2": 187.525,
+      "hrTimeInZone_3": 187.942,
+      "hrTimeInZone_4": 275.192,
+      "hrTimeInZone_5": 135.71
+    },
     {
       "activityKey": "04956eb338d46f3483e6",
       "activityDate": "2026-12-22",
@@ -647,73 +728,212 @@
           "avgStepFrequency": 0.0
         }
       ]
-    },
-    {
-      "activityKey": "8502b4dad54a67409b83",
-      "activityDate": "2026-11-26",
-      "activityType": {
-        "typeKey": "running"
-      },
-      "distance": 6.480000019073486,
-      "duration": 40.018001556396484,
-      "elapsedDuration": 40.018001556396484,
-      "movingDuration": 4.0,
-      "averageSpeed": 0.16200000047683716,
-      "maxSpeed": 2.0339999198913574,
-      "calories": 2.0,
-      "averageHR": 66.0,
-      "maxHR": 78.0,
-      "averageRunningCadenceInStepsPerMinute": 0.0,
-      "maxRunningCadenceInStepsPerMinute": 0.0,
-      "steps": 0,
-      "avgPower": 0.0,
-      "maxPower": 0.0,
-      "aerobicTrainingEffect": 0.0,
-      "anaerobicTrainingEffect": 0.0,
-      "lapCount": 1,
-      "trainingEffectLabel": "UNKNOWN",
-      "activityTrainingLoad": 0.0556182861328125,
-      "minActivityLapDuration": 40.018001556396484,
-      "splitSummaries": [
-        {
-          "noOfSplits": 3,
-          "duration": 33.000999450683594,
-          "splitType": "RWD_STAND",
-          "maxDistance": 2,
-          "distance": 3.369999885559082,
-          "averageSpeed": 0.10199999809265137,
-          "maxSpeed": 0.0,
-          "avgStepFrequency": 0.0
-        },
-        {
-          "noOfSplits": 1,
-          "duration": 40.018001556396484,
-          "splitType": "INTERVAL_ACTIVE",
-          "maxDistance": 6,
-          "distance": 6.480000019073486,
-          "averageSpeed": 0.16200000047683716,
-          "maxSpeed": 2.0339999198913574,
-          "avgStepFrequency": 0.0
-        },
-        {
-          "noOfSplits": 2,
-          "duration": 7.0,
-          "splitType": "RWD_WALK",
-          "maxDistance": 3,
-          "distance": 3.109999895095825,
-          "averageSpeed": 0.4440000057220459,
-          "maxSpeed": 2.0339999198913574,
-          "avgStepFrequency": 0.0
-        }
-      ],
-      "hrTimeInZone_1": 0.0,
-      "hrTimeInZone_2": 0.0,
-      "hrTimeInZone_3": 0.0,
-      "hrTimeInZone_4": 0.0,
-      "hrTimeInZone_5": 0.0
     }
   ],
   "recent_details": [
+    {
+      "activityKey": "fde56a291d7bd94ceb7e",
+      "activityTypeDTO": {
+        "typeKey": "running"
+      },
+      "summaryDTO": {
+        "activityDate": "2026-12-23",
+        "distance": 3004.42,
+        "duration": 833.868,
+        "movingDuration": 830.429,
+        "elapsedDuration": 1024.756,
+        "averageSpeed": 3.6029999256134038,
+        "maxSpeed": 5.617000102996826,
+        "calories": 202.0,
+        "averageHR": 152.0,
+        "maxHR": 188.0,
+        "minHR": 81.0,
+        "averageRunCadence": 174.515625,
+        "maxRunCadence": 189.0,
+        "averagePower": 372.0,
+        "maxPower": 534.0,
+        "normalizedPower": 381.0,
+        "groundContactTime": 237.1999969482422,
+        "strideLength": 122.15999755859376,
+        "verticalOscillation": 8.919999694824218,
+        "trainingEffect": 2.799999952316284,
+        "anaerobicTrainingEffect": 2.5,
+        "verticalRatio": 7.400000095367432,
+        "trainingEffectLabel": "TEMPO",
+        "activityTrainingLoad": 96.72624206542969,
+        "minActivityLapDuration": 0.913,
+        "directWorkoutFeel": 50,
+        "directWorkoutRpe": 30,
+        "steps": 2444
+      },
+      "splitSummaries": [
+        {
+          "distance": 3004.42,
+          "duration": 833.868,
+          "movingDuration": 829.0,
+          "averageSpeed": 3.6029999256134038,
+          "maxSpeed": 5.617000102996826,
+          "calories": 202.0,
+          "averageHR": 152.0,
+          "maxHR": 188.0,
+          "averageRunCadence": 174.515625,
+          "maxRunCadence": 189.0,
+          "averagePower": 372.0,
+          "maxPower": 534.0,
+          "normalizedPower": 381.0,
+          "groundContactTime": 237.1999969482422,
+          "strideLength": 122.15999755859376,
+          "verticalOscillation": 8.919999694824218,
+          "verticalRatio": 7.400000095367432,
+          "splitType": "INTERVAL_ACTIVE",
+          "noOfSplits": 1,
+          "maxDistance": 3004,
+          "avgStepFrequency": 174.515625
+        },
+        {
+          "duration": 0.0,
+          "splitType": "RWD_STAND",
+          "noOfSplits": 4
+        },
+        {
+          "distance": 2983.04,
+          "duration": 825.405,
+          "movingDuration": 823.0,
+          "averageSpeed": 3.614000082015991,
+          "maxSpeed": 5.617000102996826,
+          "calories": 201.0,
+          "averageHR": 153.0,
+          "maxHR": 188.0,
+          "averageRunCadence": 175.796875,
+          "maxRunCadence": 189.0,
+          "averagePower": 375.0,
+          "maxPower": 534.0,
+          "normalizedPower": 382.0,
+          "groundContactTime": 237.1999969482422,
+          "strideLength": 122.21999511718751,
+          "verticalOscillation": 8.94000015258789,
+          "verticalRatio": 7.400000095367432,
+          "splitType": "RWD_RUN",
+          "noOfSplits": 3,
+          "maxDistance": 1669,
+          "avgStepFrequency": 175.796875
+        },
+        {
+          "distance": 21.38,
+          "duration": 8.443,
+          "movingDuration": 3.0,
+          "averageSpeed": 2.5320000648498535,
+          "maxSpeed": 1.9500000476837158,
+          "calories": 1.0,
+          "averageHR": 113.0,
+          "maxHR": 153.0,
+          "averageRunCadence": 102.1875,
+          "maxRunCadence": 103.0,
+          "averagePower": 57.0,
+          "maxPower": 139.0,
+          "normalizedPower": 188.0,
+          "strideLength": 94.10000000000001,
+          "verticalOscillation": 5.80999984741211,
+          "verticalRatio": 6.610000133514404,
+          "splitType": "RWD_WALK",
+          "noOfSplits": 5,
+          "maxDistance": 11,
+          "avgStepFrequency": 102.1875
+        }
+      ],
+      "fit_laps": [
+        {
+          "lap": 1,
+          "total_distance": 1000.0,
+          "total_timer_time": 311.516,
+          "total_elapsed_time": 490.585,
+          "enhanced_avg_speed": 3.21,
+          "avg_heart_rate": 129,
+          "max_heart_rate": 151,
+          "avg_power": 334,
+          "avg_running_cadence": 86,
+          "avg_cadence": 86,
+          "total_ascent": 1,
+          "total_descent": 0
+        },
+        {
+          "lap": 2,
+          "total_distance": 1000.0,
+          "total_timer_time": 282.065,
+          "total_elapsed_time": 282.065,
+          "enhanced_avg_speed": 3.545,
+          "avg_heart_rate": 158,
+          "max_heart_rate": 164,
+          "avg_power": 382,
+          "avg_running_cadence": 87,
+          "avg_cadence": 87,
+          "total_ascent": 1,
+          "total_descent": 2
+        },
+        {
+          "lap": 3,
+          "total_distance": 1000.0,
+          "total_timer_time": 239.374,
+          "total_elapsed_time": 251.193,
+          "enhanced_avg_speed": 4.178,
+          "avg_heart_rate": 176,
+          "max_heart_rate": 188,
+          "avg_power": 410,
+          "avg_running_cadence": 87,
+          "avg_cadence": 87,
+          "total_ascent": 0,
+          "total_descent": 1
+        },
+        {
+          "lap": 4,
+          "total_distance": 4.42,
+          "total_timer_time": 0.913,
+          "total_elapsed_time": 0.913,
+          "enhanced_avg_speed": 4.844,
+          "avg_heart_rate": 185,
+          "max_heart_rate": 185,
+          "avg_power": 441,
+          "avg_running_cadence": 89,
+          "avg_cadence": 89,
+          "total_ascent": 0,
+          "total_descent": 0
+        }
+      ],
+      "km_splits_elapsed": [
+        {
+          "km": 1,
+          "distance_m": 1000,
+          "elapsed_s": 489.99,
+          "avg_heart_rate": 129.17,
+          "avg_power": 335.76,
+          "avg_cadence": 86.09
+        },
+        {
+          "km": 2,
+          "distance_m": 1000,
+          "elapsed_s": 282.06,
+          "avg_heart_rate": 158.09,
+          "avg_power": 381.48,
+          "avg_cadence": 87.77
+        },
+        {
+          "km": 3,
+          "distance_m": 1000,
+          "elapsed_s": 251.16,
+          "avg_heart_rate": 175.57,
+          "avg_power": 411.26,
+          "avg_cadence": 87.57
+        },
+        {
+          "km": 4,
+          "distance_m": 3.02,
+          "elapsed_s": 0.8,
+          "avg_heart_rate": 185.0,
+          "avg_power": 441.0,
+          "avg_cadence": 89.0
+        }
+      ]
+    },
     {
       "activityKey": "04956eb338d46f3483e6",
       "activityTypeDTO": {
@@ -1519,8 +1739,8 @@
     }
   ],
   "recovery_period": [
-    "2026-12-17",
-    "2026-12-23"
+    "2026-12-18",
+    "2026-12-24"
   ],
   "recovery": {
     "hrv": {
@@ -1600,14 +1820,6 @@
       ]
     },
     "sleep": [
-      {
-        "sleepTimeSeconds": null,
-        "napTimeSeconds": null,
-        "deepSleepSeconds": null,
-        "lightSleepSeconds": null,
-        "remSleepSeconds": null,
-        "awakeSleepSeconds": null
-      },
       {
         "calendarDate": "2026-12-18",
         "sleepTimeSeconds": 21780,
@@ -1703,25 +1915,18 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-17",
-          "heartRate": {
-            "minValue": 48,
-            "maxValue": 102,
-            "restingValue": 48
-          },
-          "bodyBattery": {
-            "minValue": 17,
-            "maxValue": 21,
-            "chargedValue": 0,
-            "drainedValue": 4,
-            "latestValue": 17
-          }
-        },
         {
           "calendarDate": "2026-12-18",
           "heartRate": {
@@ -1801,15 +2006,30 @@
           "calendarDate": "2026-12-23",
           "heartRate": {
             "minValue": 39,
-            "maxValue": 85,
+            "maxValue": 185,
             "restingValue": 41
           },
           "bodyBattery": {
             "minValue": 12,
             "maxValue": 91,
-            "chargedValue": 81,
-            "drainedValue": 4,
-            "latestValue": 90
+            "chargedValue": 82,
+            "drainedValue": 81,
+            "latestValue": 14
+          }
+        },
+        {
+          "calendarDate": "2026-12-24",
+          "heartRate": {
+            "minValue": 42,
+            "maxValue": 82,
+            "restingValue": 43
+          },
+          "bodyBattery": {
+            "minValue": 14,
+            "maxValue": 50,
+            "chargedValue": 36,
+            "drainedValue": 0,
+            "latestValue": 50
           }
         }
       ]
@@ -1828,6 +2048,15 @@
         "generic": {
           "calendarDate": "2026-12-21",
           "vo2MaxPreciseValue": 57.6,
+          "vo2MaxValue": 58.0,
+          "sport": "RUNNING"
+        },
+        "cycling": null
+      },
+      {
+        "generic": {
+          "calendarDate": "2026-12-23",
+          "vo2MaxPreciseValue": 57.7,
           "vo2MaxValue": 58.0,
           "sport": "RUNNING"
         },
