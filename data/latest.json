@@ -1,14 +1,14 @@
 {
   "schema": "garmin-coach-v1",
-  "date_local": "2026-12-24",
-  "generated_at": "2026-12-24T15:21:19.842175+08:00",
+  "date_local": "2026-12-25",
+  "generated_at": "2026-12-25T04:46:24.077805+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
-    "2026-11-27",
-    "2026-12-24"
+    "2026-11-28",
+    "2026-12-25"
   ],
   "activity_pagination_complete": true,
-  "activity_count": 10,
+  "activity_count": 9,
   "units": {
     "distance": "m",
     "duration": "s",
@@ -681,53 +681,6 @@
       "hrTimeInZone_3": 18.0,
       "hrTimeInZone_4": 0.0,
       "hrTimeInZone_5": 0.0
-    },
-    {
-      "activityKey": "5ce08540519f1dbf88cc",
-      "activityDate": "2026-11-27",
-      "activityType": {
-        "typeKey": "running"
-      },
-      "distance": 0.0,
-      "duration": 1.9299999475479126,
-      "elapsedDuration": 10.611000061035156,
-      "movingDuration": 0.0,
-      "averageSpeed": 0.0,
-      "maxSpeed": 0.0,
-      "calories": 0.0,
-      "averageRunningCadenceInStepsPerMinute": 0.0,
-      "maxRunningCadenceInStepsPerMinute": 0.0,
-      "steps": 0,
-      "avgPower": 0.0,
-      "maxPower": 0.0,
-      "aerobicTrainingEffect": 0.0,
-      "anaerobicTrainingEffect": 0.0,
-      "lapCount": 1,
-      "trainingEffectLabel": "UNKNOWN",
-      "activityTrainingLoad": 0.0177459716796875,
-      "minActivityLapDuration": 1.9299999475479126,
-      "splitSummaries": [
-        {
-          "noOfSplits": 1,
-          "duration": 1.9299999475479126,
-          "splitType": "INTERVAL_ACTIVE",
-          "maxDistance": 0,
-          "distance": 0.0,
-          "averageSpeed": 0.0,
-          "maxSpeed": 0.0,
-          "avgStepFrequency": 0.0
-        },
-        {
-          "noOfSplits": 1,
-          "duration": 1.9149999618530273,
-          "splitType": "RWD_STAND",
-          "maxDistance": 0,
-          "distance": 0.0,
-          "averageSpeed": 0.0,
-          "maxSpeed": 0.0,
-          "avgStepFrequency": 0.0
-        }
-      ]
     }
   ],
   "recent_details": [
@@ -1739,24 +1692,12 @@
     }
   ],
   "recovery_period": [
-    "2026-12-18",
-    "2026-12-24"
+    "2026-12-19",
+    "2026-12-25"
   ],
   "recovery": {
     "hrv": {
       "hrvSummaries": [
-        {
-          "calendarDate": "2026-12-18",
-          "weeklyAvg": 100,
-          "lastNightAvg": 100,
-          "lastNight5MinHigh": 125,
-          "baseline": {
-            "lowUpper": 83,
-            "balancedLow": 87,
-            "balancedUpper": 103
-          },
-          "status": "BALANCED"
-        },
         {
           "calendarDate": "2026-12-19",
           "weeklyAvg": 103,
@@ -1832,22 +1773,6 @@
       ]
     },
     "sleep": [
-      {
-        "calendarDate": "2026-12-18",
-        "sleepTimeSeconds": 21780,
-        "napTimeSeconds": 0,
-        "deepSleepSeconds": 9120,
-        "lightSleepSeconds": 11100,
-        "remSleepSeconds": 1560,
-        "awakeSleepSeconds": 2340,
-        "avgHeartRate": 48.0,
-        "sleepScores": {
-          "overall": {
-            "value": 64,
-            "qualifierKey": "FAIR"
-          }
-        }
-      },
       {
         "calendarDate": "2026-12-19",
         "sleepTimeSeconds": 28740,
@@ -1943,25 +1868,18 @@
             "qualifierKey": "FAIR"
           }
         }
+      },
+      {
+        "sleepTimeSeconds": null,
+        "napTimeSeconds": null,
+        "deepSleepSeconds": null,
+        "lightSleepSeconds": null,
+        "remSleepSeconds": null,
+        "awakeSleepSeconds": null
       }
     ],
     "daily_summary": {
       "data": [
-        {
-          "calendarDate": "2026-12-18",
-          "heartRate": {
-            "minValue": 41,
-            "maxValue": 108,
-            "restingValue": 42
-          },
-          "bodyBattery": {
-            "minValue": 15,
-            "maxValue": 91,
-            "chargedValue": 102,
-            "drainedValue": 76,
-            "latestValue": 43
-          }
-        },
         {
           "calendarDate": "2026-12-19",
           "heartRate": {
