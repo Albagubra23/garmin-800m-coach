@@ -1,7 +1,7 @@
 {
   "schema": "garmin-coach-v1",
   "date_local": "2026-12-29",
-  "generated_at": "2026-12-29T08:15:55.810614+08:00",
+  "generated_at": "2026-12-29T16:13:18.158344+08:00",
   "timezone": "Asia/Shanghai",
   "activity_period": [
     "2026-12-02",
@@ -2284,15 +2284,15 @@
           "calendarDate": "2026-12-29",
           "heartRate": {
             "minValue": 35,
-            "maxValue": 73,
+            "maxValue": 103,
             "restingValue": 37
           },
           "bodyBattery": {
             "minValue": 23,
-            "maxValue": 93,
-            "chargedValue": 70,
-            "drainedValue": 0,
-            "latestValue": 93
+            "maxValue": 94,
+            "chargedValue": 71,
+            "drainedValue": 17,
+            "latestValue": 77
           }
         }
       ]
