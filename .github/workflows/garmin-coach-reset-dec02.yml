@@ -1,8 +1,7 @@
 name: Reset December 2026 coach test workouts once
 on:
-  push:
-    paths:
-      - '.github/workflows/garmin-coach-reset-dec02.yml'
+  workflow_dispatch:
+
 permissions:
   contents: read
 concurrency:
@@ -10,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reset:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
