@@ -2,14 +2,6 @@ name: Garmin Daily Sync
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 15 * * *'
-    - cron: '7 1 * * *'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/garmin-daily.yml'
-      - '.github/triggers/garmin-collect.json'
 
 permissions:
   contents: write
