@@ -1,9 +1,7 @@
 name: Garmin dual-region read-only diagnostic
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/garmin-dual-region-test.yml'
+
 permissions:
   contents: read
 concurrency:
